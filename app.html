@@ -27,7 +27,7 @@
 <div id="msg"></div><div id="plink" style="margin-top:8px;font-weight:700"></div></div>
 <div class="card"><h2>👁️ معاينة حية</h2><iframe id="pv"></iframe></div><div class="card" id="ordersC" style="display:none"><h2>📦 الطلبات والتحليل الذكي</h2><div class="row" style="gap:6px"><button class="mini" onclick="loadOrders()">🔄 تحديث الطلبات</button><button class="mini" onclick="exportOrders()">⬇ تصدير CSV</button></div><div id="ostats" style="margin:8px 0;font-weight:700;font-size:.9rem"></div><div id="olist" style="font-size:.85rem"></div></div>
 </div></div>
-<script src="config.js"></script><script src="store_render.js?v=13"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<script src="config.js?v=13"></script><script src="store_render.js?v=13"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 var CFG=window.DOKKANI,SB=(CFG&&CFG.supabaseUrl&&typeof supabase!=='undefined')?supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey):null;
 var USER=null,PROFILE=null,DEMO=false,CUR=null;
 function $(i){return document.getElementById(i);}
