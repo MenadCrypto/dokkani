@@ -84,3 +84,14 @@ for each row execute function public.handle_new_user();
 
 -- اجعل حسابك مديراً (غيّر البريد إن لزم):
 update public.profiles set is_admin=true where email='menadlarbi10@gmail.com';
+
+create table public.orders (
+ id bigint generated always as identity primary key,
+ slug text not null,
+ payload jsonb not null,
+ suspicious boolean default false,
+ created_at timestamptz default now()
+);
+alter table public.orders enable row level security;
+create policy "anon insert orders" on public.orders for insert to anon,authenticated with check (true);
+create policy "owner read orders" on public.orders for select to authenticated using (exists(select 1 from public.stores s where s.slug=orders.slug and s.user_id=auth.uid()));
