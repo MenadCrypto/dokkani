@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>متجري — مولّد صفحات البيع</title>
+<title>دكاني DOKKANI — مولّد صفحات البيع</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--c:#0e7c5a;--bg:#f6f7f9;--card:#fff;--ink:#101418;--mut:#66707a;--line:#e3e7ec}
@@ -32,7 +32,7 @@ summary{cursor:pointer;font-weight:700;font-size:.9rem}
 </style>
 </head>
 <body>
-<header><h1>🛒 متجري</h1><p>أنشئ صفحة بيع كاملة للدفع عند الاستلام — بدون سيرفر، بضغطة زر</p></header>
+<header><h1>🏪 دكاني · DOKKANI</h1><p>أنشئ صفحة بيع كاملة للدفع عند الاستلام — بدون سيرفر، بضغطة زر</p></header>
 <main>
  <div class="card">
   <h2>متجرك</h2>
@@ -87,9 +87,9 @@ function buildStore(c){
 function render(){$('pv').srcdoc=buildStore(cfg());}
 FIELDS.forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(window._t);window._t=setTimeout(render,400);}));
 $('btnPrev').addEventListener('click',()=>{render();document.querySelector('.preview-box').scrollIntoView({behavior:'smooth'});});
-$('btnSave').addEventListener('click',()=>{localStorage.setItem('matjar_cfg',JSON.stringify(cfg()));alert('تم حفظ المشروع في هذا المتصفح ✅');});
+$('btnSave').addEventListener('click',()=>{localStorage.setItem('dokkani_cfg',JSON.stringify(cfg()));alert('تم حفظ المشروع في هذا المتصفح ✅');});
 $('btnGen').addEventListener('click',()=>{const c=cfg();if(!c.name||!c.price||(!c.wa&&!c.hook)){alert('عبّي على الأقل: اسم المنتج، السعر، ورقم واتساب أو رابط Google');return;}render();const b=new Blob([buildStore(c)],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='store.html';a.click();});
-try{const s=JSON.parse(localStorage.getItem('matjar_cfg'));if(s){$('f_store').value=s.store||'';$('f_color').value=s.color||'#0e7c5a';$('f_name').value=s.name||'';$('f_price').value=s.price||'';$('f_old').value=s.old||'';$('f_badge').value=s.badge||'';$('f_desc').value=s.desc||'';$('f_imgs').value=(s.imgs||[]).join('\n');$('f_wa').value=s.wa||'';$('f_hook').value=s.hook||'';$('f_ship').value=s.ship||600;$('f_free').value=s.free?'yes':'no';}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('dokkani_cfg'));if(s){$('f_store').value=s.store||'';$('f_color').value=s.color||'#0e7c5a';$('f_name').value=s.name||'';$('f_price').value=s.price||'';$('f_old').value=s.old||'';$('f_badge').value=s.badge||'';$('f_desc').value=s.desc||'';$('f_imgs').value=(s.imgs||[]).join('\n');$('f_wa').value=s.wa||'';$('f_hook').value=s.hook||'';$('f_ship').value=s.ship||600;$('f_free').value=s.free?'yes':'no';}}catch(e){}
 $('f_store').value=$('f_store').value||'متجري';
 $('f_name').value=$('f_name').value||'ساعة ذكية X9';
 $('f_price').value=$('f_price').value||3500;
