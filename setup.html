@@ -99,4 +99,19 @@ drop policy if exists "anon insert orders" on public.orders;
 create policy "anon insert orders" on public.orders for insert to anon,authenticated with check (true);
 drop policy if exists "owner read orders" on public.orders;
 create policy "owner read orders" on public.orders for select to authenticated using (exists(select 1 from public.stores s where s.slug=orders.slug and s.user_id=auth.uid()));
-</textarea><script>function cp(){var t=document.getElementById('sq');t.select();navigator.clipboard.writeText(t.value).then(function(){document.getElementById('done').textContent='تم النسخ ✓ الصقه في SQL Editor';},function(){document.execCommand('copy');document.getElementById('done').textContent='تم النسخ ✓';});}</script></body></html>
+</textarea><h2>📦 جدول الطلبات (شغّل هذا وحده — الخطوة الجديدة)</h2><button onclick="cp2()">📋 نسخ SQL الطلبات</button><textarea readonly id="sq2">
+
+-- جدول الطلبات — الصق هذا وحده ثم Run
+create table if not exists public.orders (
+ id bigint generated always as identity primary key,
+ slug text not null,
+ payload jsonb not null,
+ suspicious boolean default false,
+ created_at timestamptz default now()
+);
+alter table public.orders enable row level security;
+drop policy if exists "anon insert orders" on public.orders;
+create policy "anon insert orders" on public.orders for insert to anon,authenticated with check (true);
+drop policy if exists "owner read orders" on public.orders;
+create policy "owner read orders" on public.orders for select to authenticated using (exists(select 1 from public.stores s where s.slug=orders.slug and s.user_id=auth.uid()));
+</textarea><script>function cp(){var t=document.getElementById('sq');t.select();navigator.clipboard.writeText(t.value).then(function(){document.getElementById('done').textContent='تم النسخ ✓ الصقه في SQL Editor';},function(){document.execCommand('copy');document.getElementById('done').textContent='تم النسخ ✓';});}function cp2(){var t=document.getElementById("sq2");t.select();navigator.clipboard.writeText(t.value).then(function(){document.getElementById("done").textContent="تم النسخ ✓ الصقه في SQL Editor واضغط RUN";},function(){document.execCommand("copy");document.getElementById("done").textContent="تم النسخ ✓";});}</script></body></html>
