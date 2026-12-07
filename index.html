@@ -1,104 +1,21 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>دكاني DOKKANI — مولّد صفحات البيع</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--c:#0e7c5a;--bg:#f6f7f9;--card:#fff;--ink:#101418;--mut:#66707a;--line:#e3e7ec}
-*{box-sizing:border-box}
-body{font-family:Cairo,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,#0b3d2e,#0e7c5a);color:#fff;padding:18px 16px}
-header h1{margin:0;font-size:1.25rem}
-header p{margin:2px 0 0;opacity:.85;font-size:.85rem}
-main{display:grid;grid-template-columns:1fr;gap:14px;padding:14px;max-width:1200px;margin:0 auto}
-@media(min-width:900px){main{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.card h2{margin:0 0 10px;font-size:1rem;color:var(--c)}
-label{display:block;font-size:.85rem;font-weight:700;margin:8px 0 4px}
-input,textarea,select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;font-family:Cairo,sans-serif;font-size:.95rem}
-textarea{min-height:70px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{background:var(--c);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:900;font-size:1rem;cursor:pointer;min-height:44px;width:100%;margin-top:10px}
-.btn.ghost{background:transparent;border:1.5px solid var(--c);color:var(--c)}
-.btn.save{background:#111}
-.help{display:none;background:#f0faf6;border:1px solid #bfe8d6;border-radius:10px;padding:10px;font-size:.85rem;margin-top:8px;white-space:pre-wrap;font-family:monospace;direction:ltr;text-align:left}
-.preview-box{position:sticky;top:10px;height:calc(100vh - 90px)}
-.preview-box iframe{width:100%;height:100%;border:1px solid var(--line);border-radius:14px;background:#fff}
-.hint{font-size:.78rem;color:var(--mut);margin:4px 0 0}
-details{margin-top:8px}
-summary{cursor:pointer;font-weight:700;font-size:.9rem}
-</style>
-</head>
-<body>
-<header><h1>🏪 دكاني · DOKKANI</h1><p>أنشئ صفحة بيع كاملة للدفع عند الاستلام — بدون سيرفر، بضغطة زر</p></header>
-<main>
- <div class="card">
-  <h2>متجرك</h2>
-  <label>اسم المتجر</label><input id="f_store" placeholder="مثال: متجر النور">
-  <label>لون القالب</label><input type="color" id="f_color" value="#0e7c5a" style="height:44px">
-  <h2 style="margin-top:16px">المنتج</h2>
-  <label>اسم المنتج</label><input id="f_name" placeholder="مثال: ساعة ذكية X9">
-  <div class="row">
-   <div><label>السعر (دج)</label><input type="number" id="f_price" placeholder="3500"></div>
-   <div><label>السعر القديم (اختياري)</label><input type="number" id="f_old" placeholder="4900"></div>
-  </div>
-  <label>شارة ترويجية</label><input id="f_badge" placeholder="مثال: تخفيض 30٪ — الكمية محدودة">
-  <label>وصف المنتج</label><textarea id="f_desc" placeholder="اكتب مميزات المنتج، سطراً لكل ميزة"></textarea>
-  <label>صور المنتج (رابط في كل سطر)</label>
-  <textarea id="f_imgs" placeholder="https://..."></textarea>
-  <p class="hint">ارفع صورك على imgbb.com أو أي موقع صور وانسخ الروابط هنا.</p>
-  <h2 style="margin-top:16px">استقبال الطلبات</h2>
-  <label>رقم واتساب (مع رمز الدولة بدون +)</label><input id="f_wa" placeholder="مثال: 213659640129">
-  <label>رابط Google Apps Script (اختياري — لتسجيل الطلبات في جدول)</label><input id="f_hook" placeholder="https://script.google.com/macros/s/.../exec">
-  <details><summary>طريقة الربط مع Google Sheets</summary>
-   <div class="help" id="gasHelp"></div>
-  </details>
-  <h2 style="margin-top:16px">التوصيل</h2>
-  <div class="row">
-   <div><label>سعر التوصيل (دج)</label><input type="number" id="f_ship" value="600"></div>
-   <div><label>توصيل مجاني؟</label><select id="f_free"><option value="no">لا</option><option value="yes">نعم</option></select></div>
-  </div>
-  <button class="btn save" id="btnSave">💾 حفظ المشروع</button>
-  <button class="btn ghost" id="btnPrev">👁 معاينة</button>
-  <button class="btn" id="btnGen">⬇ توليد صفحة البيع وتحميلها (store.html)</button>
-  <p class="hint">بعد التحميل: أنشئ مستودع جديداً على GitHub أو أرسل لي الملف وسأرفعه وينشره بصفحة رابط تعطيه للعملاء.</p>
- </div>
- <div class="preview-box"><iframe id="pv"></iframe></div>
-</main>
-<script>
-const GAS='function doPost(e){\n  const d=JSON.parse(e.postData.contents);\n  const s=SpreadsheetApp.getActiveSheet();\n  s.appendRow([new Date(),d.name,d.phone,d.wilaya,d.city,d.qty,d.price,d.total,d.notes]);\n  return ContentService.createTextOutput("ok");\n}\n// النشر: Deploy > New deployment > Web app > Anyone\n';
-document.getElementById('gasHelp').textContent=GAS;
-const $=id=>document.getElementById(id);
-const FIELDS=['f_store','f_color','f_name','f_price','f_old','f_badge','f_desc','f_imgs','f_wa','f_hook','f_ship','f_free'];
-function cfg(){
- const imgs=$('f_imgs').value.split('\n').map(s=>s.trim()).filter(Boolean);
- return {store:$('f_store').value,color:$('f_color').value,name:$('f_name').value,price:+$('f_price').value||0,old:+$('f_old').value||0,badge:$('f_badge').value,desc:$('f_desc').value,imgs:imgs,wa:$('f_wa').value.replace(/[^0-9]/g,''),hook:$('f_hook').value.trim(),ship:+$('f_ship').value||0,free:$('f_free').value==='yes'};
-}
-function buildStore(c){
- const desc=c.desc.split('\n').filter(Boolean).map(d=>'<li>'+d+'</li>').join('');
- const badge=c.badge?'<div class="badge">'+c.badge+'</div>':'';
- const old=c.old?'<span class="old">'+c.old+' دج</span>':'';
- const ship=c.free?'<span class="free">توصيل مجاني</span>':'<span class="ship">التوصيل: '+c.ship+' دج</span>';
- const wyl=['أدرار','الشلف','الأغواط','أم البواقي','باتنة','بجاية','بسكرة','بشار','البليدة','البويرة','تمنراست','تبسة','تلمسان','تيارت','تيزي وزو','الجزائر','الجلفة','جيجل','سطيف','سعيدة','سكيكدة','سيدي بلعباس','عنابة','قالمة','قسنطينة','المدية','مستغانم','المسيلة','معسكر','ورقلة','وهران','البيض','إليزي','برج بوعريريج','بومرداس','الطارف','تندوف','تيسمسيلت','الوادي','خنشلة','سوق أهراس','تيبازة','ميلة','عين الدفلى','النعامة','عين تموشنت','غرداية','غليزان','تيميمون','برج باجي مختار','أولاد جلال','بني عباس','عين صالح','عين قزام','تقرت','جانت','المغير','المنيعة'];
- return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+c.name+' — '+c.store+'</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet"><style>:root{--c:'+c.color+'}*{box-sizing:border-box}body{font-family:Cairo,sans-serif;margin:0;background:#f6f7f9;color:#101418;padding-bottom:70px}.top{background:var(--c);color:#fff;padding:12px 16px;font-weight:900}.hero{padding:16px;max-width:520px;margin:0 auto}.badge{display:inline-block;background:#e63946;color:#fff;border-radius:8px;padding:4px 10px;font-weight:900;font-size:.85rem;margin-bottom:8px}h1{font-size:1.3rem;margin:6px 0}.pr{font-size:1.5rem;font-weight:900;color:var(--c)}.old{text-decoration:line-through;color:#888;font-size:1rem;margin-inline-start:8px}.ship{font-size:.85rem;color:#555;margin-inline-start:8px}.free{font-size:.85rem;color:var(--c);font-weight:900;margin-inline-start:8px}.gal{background:#fff;border:1px solid #e3e7ec;border-radius:14px;padding:10px;text-align:center}.gal img{max-height:280px;max-width:100%;border-radius:10px}.thumbs{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}.thumbs img{width:52px;height:52px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}.thumbs img.on{border-color:var(--c)}.trust{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.trust span{background:#fff;border:1px solid #e3e7ec;border-radius:10px;padding:6px 10px;font-size:.8rem;font-weight:700}.desc{background:#fff;border:1px solid #e3e7ec;border-radius:14px;padding:12px}.desc ul{margin:6px 0;padding-inline-start:20px}.order{background:#fff;border:2px solid var(--c);border-radius:14px;padding:14px;margin-top:14px}label{display:block;font-size:.85rem;font-weight:700;margin:8px 0 4px}input,select,textarea{width:100%;padding:10px;border:1.5px solid #e3e7ec;border-radius:10px;font-family:Cairo,sans-serif;font-size:.95rem}.q{display:flex;align-items:center;gap:10px}.q button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--c);background:#fff;color:var(--c);font-size:1.2rem;font-weight:900;cursor:pointer}.tot{font-weight:900;font-size:1.1rem;margin-top:10px}.sub{width:100%;background:var(--c);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:900;font-size:1.05rem;cursor:pointer;margin-top:10px;min-height:48px}.bar{position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid #e3e7ec;display:flex;align-items:center;gap:10px;padding:10px 14px}.bar .p{font-weight:900;color:var(--c);font-size:1.2rem}.bar button{flex:1;background:var(--c);color:#fff;border:0;border-radius:12px;padding:12px;font-weight:900;min-height:44px;cursor:pointer}.ok{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:center;justify-content:center}.ok .c{background:#fff;border-radius:14px;padding:22px;text-align:center;max-width:320px}.ok .c h2{color:var(--c)}</style></head><body><div class="top">'+c.store+'</div><div class="hero"><div class="gal"><img id="main" src="'+(c.imgs[0]||'')+'" alt=""><div class="thumbs">'+c.imgs.map((u,i)=>'<img src="'+u+'" data-i="'+i+'" class="'+(i?'':'on')+'" onclick="setI('+i+')">').join('')+'</div></div>'+badge+'<h1>'+c.name+'</h1><div class="pr">'+c.price+' دج '+old+ship+'</div><div class="trust"><span>✅ الدفع عند الاستلام</span><span>🚚 توصيل 58 ولاية</span><span>↩ إمكانية الإرجاع</span></div><div class="desc"><b>وصف المنتج</b><ul>'+desc+'</ul></div><div class="order" id="order"><h2 style="margin:0 0 6px">📋 استمارة الطلب</h2><form id="fo"><label>الاسم واللقب</label><input id="o_name" required><label>رقم الهاتف</label><input id="o_phone" required inputmode="tel"><label>الولاية</label><select id="o_wil" required><option value="">اختر الولاية</option>'+wyl.map(w=>'<option>'+w+'</option>').join('')+'</select><label>البلدية</label><input id="o_city" required><label>الكمية</label><div class="q"><button type="button" onclick="qd(-1)">−</button><b id="o_qty">1</b><button type="button" onclick="qd(1)">＋</button></div><label>ملاحظات (اختياري)</label><textarea id="o_notes"></textarea><div class="tot">المجموع: <span id="o_tot">'+(c.price+c.ship)+'</span> دج</div><button class="sub" type="submit">🛒 اطلب الآن — الدفع عند الاستلام</button></form></div></div><div class="bar"><span class="p">'+c.price+' دج</span><button onclick="document.getElementById(\'order\').scrollIntoView({behavior:\'smooth\'})">اطلب الآن</button></div><div class="ok" id="okd"><div class="c"><h2>✅ تم تسجيل طلبك</h2><p>سنتصل بك لتأكيد الطلب قريباً. شكراً لثقتك!</p><button class="sub" onclick="document.getElementById(\'okd\').style.display=\'none\'">تم</button></div></div><script>const CFG='+JSON.stringify(c)+';const IMGS=CFG.imgs;function setI(i){document.getElementById("main").src=IMGS[i];document.querySelectorAll(".thumbs img").forEach(t=>t.classList.toggle("on",+t.dataset.i===i));}function qd(d){const q=document.getElementById("o_qty");q.textContent=Math.max(1,+q.textContent+d);tot();}function tot(){const q=+document.getElementById("o_qty").textContent;document.getElementById("o_tot").textContent=CFG.price*q+(CFG.free?0:CFG.ship);}document.getElementById("o_qty").addEventListener("change",tot);document.getElementById("fo").addEventListener("submit",e=>{e.preventDefault();const o={name:document.getElementById("o_name").value.trim(),phone:document.getElementById("o_phone").value.trim(),wilaya:document.getElementById("o_wil").value,city:document.getElementById("o_city").value.trim(),qty:+document.getElementById("o_qty").textContent,price:CFG.price,total:CFG.price*+(document.getElementById("o_qty").textContent)+(CFG.free?0:CFG.ship),notes:document.getElementById("o_notes").value.trim(),product:CFG.name,at:new Date().toLocaleString("ar-DZ")};const txt="🛒 طلب جديد\\nالمنتج: "+o.product+"\\nالكمية: "+o.qty+"\\nالمجموع: "+o.total+" دج\\nالاسم: "+o.name+"\\nالهاتف: "+o.phone+"\\nالولاية: "+o.wilaya+"\\nالبلدية: "+o.city+(o.notes?"\\nملاحظات: "+o.notes:"");if(CFG.wa){window.open("https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(txt),"_blank");}if(CFG.hook){fetch(CFG.hook,{method:"POST",body:JSON.stringify(o)}).catch(()=>{});}document.getElementById("okd").style.display="flex";});<\/script></body></html>';
-}
-function render(){$('pv').srcdoc=buildStore(cfg());}
-FIELDS.forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(window._t);window._t=setTimeout(render,400);}));
-$('btnPrev').addEventListener('click',()=>{render();document.querySelector('.preview-box').scrollIntoView({behavior:'smooth'});});
-$('btnSave').addEventListener('click',()=>{localStorage.setItem('dokkani_cfg',JSON.stringify(cfg()));alert('تم حفظ المشروع في هذا المتصفح ✅');});
-$('btnGen').addEventListener('click',()=>{const c=cfg();if(!c.name||!c.price||(!c.wa&&!c.hook)){alert('عبّي على الأقل: اسم المنتج، السعر، ورقم واتساب أو رابط Google');return;}render();const b=new Blob([buildStore(c)],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='store.html';a.click();});
-try{const s=JSON.parse(localStorage.getItem('dokkani_cfg'));if(s){$('f_store').value=s.store||'';$('f_color').value=s.color||'#0e7c5a';$('f_name').value=s.name||'';$('f_price').value=s.price||'';$('f_old').value=s.old||'';$('f_badge').value=s.badge||'';$('f_desc').value=s.desc||'';$('f_imgs').value=(s.imgs||[]).join('\n');$('f_wa').value=s.wa||'';$('f_hook').value=s.hook||'';$('f_ship').value=s.ship||600;$('f_free').value=s.free?'yes':'no';}}catch(e){}
-$('f_store').value=$('f_store').value||'متجري';
-$('f_name').value=$('f_name').value||'ساعة ذكية X9';
-$('f_price').value=$('f_price').value||3500;
-$('f_old').value=$('f_old').value||4900;
-$('f_badge').value=$('f_badge').value||'تخفيض 30٪ — الكمية محدودة';
-$('f_desc').value=$('f_desc').value||'شاشة AMOLED عالية الدقة\nمراقبة النبض والأكسجين\nبطارية تدوم 7 أيام\nمقاومة للماء';
-$('f_imgs').value=$('f_imgs').value||'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600';
-$('f_wa').value=$('f_wa').value||'213659640129';
-render();
-</script>
-</body>
-</html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دكاني DOKKANI — أنشئ متجرك واستلم عند التوصيل</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{font-family:Cairo,sans-serif;margin:0;background:#0d1b16;color:#eef3ef}.wrap{max-width:760px;margin:0 auto;padding:24px 18px}.logo{font-size:1.9rem;font-weight:900;color:#4ade80}.sub{color:#9fb3ab;margin:4px 0 20px}.card{background:#12241d;border:1px solid #1f3b30;border-radius:16px;padding:18px;margin-bottom:14px}h2{margin:0 0 10px;font-size:1.05rem;color:#4ade80}.pl{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #23483a}.pl:last-child{border:0}.pl b{font-size:1.1rem}.pl span{color:#9fb3ab;font-size:.85rem}.hot{border-color:#4ade80}.tag{display:inline-block;background:#4ade80;color:#0d1b16;border-radius:8px;padding:2px 10px;font-weight:900;font-size:.75rem;margin-inline-start:6px}input{width:100%;padding:12px;border:1.5px solid #23483a;border-radius:12px;background:#0d1b16;color:#fff;font-family:Cairo,sans-serif;margin-bottom:8px}button{width:100%;background:#4ade80;color:#0d1b16;border:0;border-radius:12px;padding:13px;font-weight:900;font-family:Cairo,sans-serif;font-size:1rem;cursor:pointer;min-height:46px}.alt{background:none;color:#4ade80;padding:6px}a{color:#4ade80}.note{font-size:.8rem;color:#9fb3ab;line-height:1.7}#msg{color:#f87171;font-size:.85rem;min-height:18px}#demo{background:none;color:#facc15;padding:8px;font-size:.85rem}</style></head><body><div class="wrap">
+<div class="logo">🏪 دكاني <span style="font-size:1rem;color:#4ade80">· DOKKANI</span></div>
+<div class="sub">أنشئ متجرك الإلكتروني في دقيقتين، الدفع عند الاستلام، توصيل 58 ولاية</div>
+<div class="card"><h2>💳 خطط الاشتراك</h2>
+<div class="pl"><div><b>عرض البداية — 600 دج/شهر <span class="tag">أوفر</span></b><br><span>مدة 3 أشهر (المجموع 1800 دج) — تُفعَّل بعد انتهائها من الخيارات أدناه</span></div></div>
+<div class="pl"><div><b>اشتراك شهري</b><br><span>2,500 دج / شهر</span></div></div>
+<div class="pl"><div><b>نصف سنوي</b><br><span>10,000 دج / 6 أشهر</span></div></div>
+<div class="pl"><div><b>سنوي</b><br><span>16,000 دج / 12 شهراً</span></div></div>
+<p class="note">الدفع عبر CCP أو بريدي موب، ثم تُمنح لك كلمة تفعيل (كود) تدخلها هنا لتفتح حسابك مدة اشتراكك.</p></div>
+<div class="card"><h2>🔐 إنشاء حساب جديد</h2><input id="su_email" type="email" placeholder="البريد الإلكتروني"><input id="su_pass" type="password" placeholder="كلمة السر (6 أحرف على الأقل)"><button onclick="signup()">إنشاء الحساب</button><button class="alt" onclick="tog('loginC')">لدي حساب — تسجيل الدخول</button><div id="msg"></div></div>
+<div class="card" id="loginC" style="display:none"><h2>🔓 تسجيل الدخول</h2><input id="li_email" type="email" placeholder="البريد الإلكتروني"><input id="li_pass" type="password" placeholder="كلمة السر"><button onclick="login()">دخول</button></div>
+<button id="demo" onclick="location='app.html?demo=1'">🧪 تجربة بدون حساب (وضع تجريبي محلي)</button>
+</div><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+function tog(id){var e=document.getElementById(id);e.style.display=e.style.display==='none'?'block':'none';}
+function msg(t){document.getElementById('msg').textContent=t;}
+var SB=window.DOKKANI&&window.DOKKANI.supabaseUrl?supabase.createClient(window.DOKKANI.supabaseUrl,window.DOKKANI.supabaseKey):null;
+if(!SB){msg('وضع التجربة حالياً: قاعدة البيانات غير مربوطة بعد.');}
+if(SB){supabase.auth.getSession().then(function(r){if(r.data.session)location='app.html';});}
+function signup(){if(!SB)return msg('انتظر حتى ربط قاعدة البيانات.');var e=document.getElementById('su_email').value.trim(),p=document.getElementById('su_pass').value;if(!e||p.length<6)return msg('أدخل بريداً صحيحاً وكلمة سر من 6 أحرف.');msg('جارٍ إنشاء الحساب…');SB.auth.signUp({email:e,password:p}).then(function(r){if(r.error)return msg(r.message);msg('تم إنشاء الحساب. إن طلب تأكيد البريد، افتح بريدك ثم سجّل الدخول.');document.getElementById('su_pass').value='';});}
+function login(){if(!SB)return msg('انتظر حتى ربط قاعدة البيانات.');var e=document.getElementById('li_email').value.trim(),p=document.getElementById('li_pass').value;msg('جارٍ الدخول…');SB.auth.signInWithPassword({email:e,password:p}).then(function(r){if(r.error)return msg(r.message);location='app.html';});}
+</script></body></html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دكاني — الإدارة</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;margin:0;background:#0d1b16;color:#eef3ef}.wrap{max-width:760px;margin:0 auto;padding:20px}h2{color:#4ade80;font-size:1.05rem;margin:18px 0 8px}select,input{padding:10px;border:1.5px solid #23483a;border-radius:10px;background:#12241d;color:#fff;font-family:Cairo}button{background:#4ade80;color:#0d1b16;border:0;border-radius:10px;padding:10px 16px;font-weight:900;font-family:Cairo;cursor:pointer}table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:8px;border-bottom:1px solid #1f3b30;text-align:right}#out{color:#4ade80;font-weight:900;min-height:20px}</style></head><body><div class="wrap">
+<h1 style="color:#4ade80">🛠️ دكاني — لوحة الإدارة</h1>
+<div id="noperm" style="display:none;color:#f87171">هذه اللوحة للمدير فقط.</div>
+<div id="adm" style="display:none">
+<h2>🔑 توليد كود تفعيل</h2>
+<select id="m"><option value="3">3 أشهر (عرض البداية)</option><option value="1">شهر واحد</option><option value="6">6 أشهر</option><option value="12">سنة كاملة</option></select>
+<button onclick="gen()">توليد</button><div id="out"></div>
+<h2>🎟️ الأكواد</h2><table id="codes"><thead><tr><th>الكود</th><th>المدة</th><th>الحالة</th></tr></thead><tbody></tbody></table>
+<h2>👥 المشتركون</h2><table id="users"><thead><tr><th>البريد</th><th>ساري حتى</th><th>تمديد</th></tr></thead><tbody></tbody></table>
+</div></div>
+<script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+var CFG=window.DOKKANI,SB=supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
+var ADMIN=false;
+SB.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(!s){location='index.html';return;}
+SB.from('profiles').select('is_admin').eq('id',s.user.id).single().then(function(p){
+ ADMIN=(p.data&&p.data.is_admin)||CFG.adminEmails.indexOf(s.user.email)>-1;
+ if(!ADMIN){document.getElementById('noperm').style.display='block';return;}
+ document.getElementById('adm').style.display='block';loadAll();});});
+function esc(v){var d=document.createElement('div');d.textContent=String(v==null?'':v);return d.innerHTML;}
+function loadAll(){loadCodes();loadUsers();}
+function loadCodes(){SB.rpc('admin_list_codes').then(function(r){if(r.error)return;var t='';r.data.forEach(function(c){t+='<tr><td style="direction:ltr">'+esc(c.code)+'</td><td>'+c.months+' شهر</td><td>'+(c.used_by?'✅ مستعمل':'متاح')+'</td></tr>';});document.querySelector('#codes tbody').innerHTML=t;});}
+function loadUsers(){SB.rpc('admin_list_users').then(function(r){if(r.error)return;var t='';r.data.forEach(function(u){t+='<tr><td>'+esc(u.email)+'</td><td>'+esc(u.subscription_until)+'</td><td><button onclick="ext(\''+u.id+'\')">+3 أشهر</button></td></tr>';});document.querySelector('#users tbody').innerHTML=t;});}
+function gen(){SB.rpc('admin_create_code',{p_months:+document.getElementById('m').value}).then(function(r){document.getElementById('out').textContent=r.error?('خطأ: '+r.message):('الكود: '+r.data);loadCodes();});}
+function ext(id){SB.rpc('admin_extend',{p_user:id,p_months:3}).then(function(r){if(r.error)alert(r.message);loadUsers();});}
+</script></body></html>

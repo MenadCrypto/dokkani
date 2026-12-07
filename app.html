@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دكاني — لوحة التحكم</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{font-family:Cairo,sans-serif;margin:0;background:#f6f7f9;color:#101418}.top{background:#0d1b16;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}.top .lg{font-weight:900;color:#4ade80}.top button{background:#4ade80;color:#0d1b16;border:0;border-radius:10px;padding:8px 14px;font-weight:900;font-family:Cairo;cursor:pointer;min-height:36px}.wrap{max-width:760px;margin:0 auto;padding:16px}.card{background:#fff;border:1px solid #e3e7ec;border-radius:16px;padding:16px;margin-bottom:14px}h2{margin:0 0 10px;font-size:1.05rem}label{display:block;font-size:.85rem;font-weight:700;margin:8px 0 4px}input,select,textarea{width:100%;padding:10px;border:1.5px solid #e3e7ec;border-radius:10px;font-family:Cairo;font-size:.95rem}button.act{background:#0f766e;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:900;font-family:Cairo;cursor:pointer;min-height:44px}.green{background:#4ade80;color:#0d1b16}.row{display:flex;gap:8px;flex-wrap:wrap}.row>div{flex:1;min-width:140px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.proj{display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid #e3e7ec;border-radius:10px;margin-bottom:6px;gap:6px}.proj .nm{font-weight:700;font-size:.9rem}.proj .sl{font-size:.75rem;color:#6b7280;direction:ltr;text-align:left}.mini{background:#eef2f7;border:0;border-radius:8px;padding:7px 10px;font-weight:700;font-family:Cairo;cursor:pointer;font-size:.8rem;min-height:34px}.warn{background:#fef3c7;border:1px solid #f59e0b;border-radius:14px;padding:16px;margin-bottom:14px}#pv{width:100%;height:640px;border:1px solid #e3e7ec;border-radius:14px}#msg{color:#b91c1c;font-size:.85rem;min-height:18px}.pill{display:inline-block;background:#dcfce7;color:#166534;border-radius:8px;padding:2px 10px;font-size:.78rem;font-weight:900}.pill.red{background:#fee2e2;color:#991b1b}</style></head><body>
+<div class="top"><span class="lg">🏪 دكاني · DOKKANI</span><span style="display:flex;gap:8px;align-items:center"><span id="who" style="font-size:.8rem"></span><button id="adm" style="display:none" onclick="location='admin.html'">الإدارة</button><button onclick="logout()">خروج</button></span></div>
+<div class="wrap">
+<div id="demoNote" class="warn" style="display:none">وضع تجريبي: كل شيء محلي على جهازك فقط ولا تُنشر المتاجر. للتفعيل الكامل يحتاج ربط قاعدة البيانات.</div>
+<div id="gate" class="warn" style="display:none">
+<h2>⛔ اشتراكك غير فعّال</h2><p style="margin:4px 0;font-size:.9rem">الدفع عبر CCP أو بريدي موب ثم اطلب كود التفعيل وأدخله هنا.</p>
+<div class="grid" style="margin:8px 0"><div><label>كود التفعيل</label><input id="code" placeholder="DK-XXXXXXXX"></div></div>
+<button class="act green" onclick="redeem()">تفعيل</button><div id="gmsg" style="color:#b45309;font-size:.85rem"></div>
+<p style="font-size:.85rem"><b>الأسعار:</b> عرض البداية 600دج/شهر ×3 أشهر. بعد العرض: 2500دج شهرياً، أو 10,000دج لـ6 أشهر، أو 16,000دج سنوياً.</p>
+</div>
+<div id="panel" style="display:none">
+<div class="card" id="subCard"><h2>حالة الاشتراك</h2><span id="st" class="pill">—</span> ساري حتى <b id="until">—</b></div>
+<div class="card"><h2>مشاريعي</h2><div id="plist"><span style="font-size:.85rem;color:#6b7280">لا مشاريع بعد</span></div><button class="mini" onclick="newProj()">＋ مشروع جديد</button></div>
+<div class="card"><h2>🛠️ مولّد صفحة المتجر</h2>
+<div class="grid"><div><label>اسم المتجر</label><input id="f_store" placeholder="مثال: متجر النور"></div><div><label>اللون</label><select id="f_color"><option value="#0f766e">أخضر مائل للزرقة</option><option value="#e63946">أحمر</option><option value="#1d4ed8">أزرق</option><option value="#7c3aed">بنفسجي</option><option value="#ea580c">برتقالي</option><option value="#0d1b16">أسود</option></select></div></div>
+<div class="grid"><div><label>اسم المنتج</label><input id="f_name" placeholder="مثال: ساعة ذكية X9"></div><div><label>السعر (دج)</label><input id="f_price" type="number" inputmode="numeric"></div></div>
+<div class="grid"><div><label>السعر القديم (اختياري)</label><input id="f_old" type="number" inputmode="numeric" placeholder="4900"></div><div><label>شارة (اختياري)</label><input id="f_badge" placeholder="عرض خاص!"></div></div>
+<div><label>صور المنتج (روابط، واحدة في كل سطر)</label><input id="f_imgs" placeholder="https://..."></div>
+<div><label>وصف المنتج (كل ميزة في سطر)</label><textarea id="f_desc" rows="4" placeholder="شاشة أموليد&#10;مقاومة للماء&#10;بطارية 7 أيام"></textarea></div>
+<div class="grid"><div><label>رقم واتساب للطلبات (بصيغة 213...)</label><input id="f_wa" inputmode="tel" placeholder="213xxxxxxxxx"></div><div><label>رابط Google Apps Script (اختياري)</label><input id="f_hook2" placeholder="https://script.google.com/..."></div></div>
+<div class="grid"><div><label>جملة تشويق</label><input id="f_hook" placeholder="أفضل ساعة بسعر لا يُقاوم!"></div><div><label>سعر التوصيل (دج)</label><input id="f_ship" type="number" inputmode="numeric" value="600"></div></div>
+<div class="row" style="align-items:center"><label style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="f_free" style="width:auto"> توصيل مجاني</label></div>
+<div class="grid" style="margin-top:10px"><div><label>اسم المشروع</label><input id="p_name" placeholder="مشروع 1"></div><div><label>معرف المتجر (أحرف لاتينية)</label><input id="p_slug" placeholder="noure-store" style="direction:ltr"></div></div>
+<button class="act" onclick="saveProj()" style="margin-top:10px">💾 حفظ</button>
+<button class="act green" onclick="publish()" style="margin-top:10px">🚀 نشر المتجر</button>
+<button class="mini" onclick="download()" style="margin-top:10px">⬇ تحميل store.html</button>
+<div id="msg"></div><div id="plink" style="margin-top:8px;font-weight:700"></div></div>
+<div class="card"><h2>👁️ معاينة حية</h2><iframe id="pv"></iframe></div>
+</div></div>
+<script src="config.js"></script><script src="store_render.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+var CFG=window.DOKKANI,SB=CFG&&CFG.supabaseUrl?supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey):null;
+var USER=null,PROFILE=null,DEMO=false,CUR=null;
+function $(i){return document.getElementById(i);}
+function msg(t,d){$(d||'msg').textContent=t;}
+function cfgFromForm(){return{store:$('f_store').value.trim()||'دكاني',color:$('f_color').value,name:$('f_name').value.trim(),price:+$('f_price').value||0,old:$('f_old').value?+$('f_old').value:'',badge:$('f_badge').value.trim(),desc:$('f_desc').value,imgs:$('f_imgs').value.split('\n').map(function(s){return s.trim();}).filter(Boolean),wa:$('f_wa').value.replace(/\D/g,''),hook:$('f_hook2')?$('f_hook2').value.trim():'',ship:+$('f_ship').value||600,free:$('f_free').checked};}
+function render(){var c=cfgFromForm();if(!c.name){$('pv').srcdoc='';return;}$('pv').srcdoc=fullStorePage(c);}
+function collect(){if(!$('f_name').value.trim())return msg('أدخل اسم المنتج أولاً');return cfgFromForm();}
+function projName(){return $('p_name').value.trim()||('متجر '+new Date().toLocaleDateString('ar-DZ'));}
+function slugOf(){return ($('p_slug').value.trim()||('store-'+Date.now())).toLowerCase().replace(/[^a-z0-9-]/g,'-');}
+function saveProj(){var c=collect();if(!c)return;var slug=slugOf(),nm=projName();CUR={slug:slug,name:nm,data:c};
+if(!SB){var L=JSON.parse(localStorage.getItem('dokkani_projects')||'[]');var i=L.findIndex(function(p){return p.slug===slug;});var row={slug:slug,name:nm,data:c,updated_at:new Date().toISOString()};if(i>-1)L[i]=row;else L.unshift(row);localStorage.setItem('dokkani_projects',JSON.stringify(L));renderList(L);msg('تم الحفظ محلياً (وضع تجريبي).');return;}
+SB.from('stores').upsert({user_id:USER.id,slug:slug,name:nm,data:c,updated_at:new Date().toISOString()}).then(function(r){if(r.error)return msg(r.message);msg('تم الحفظ ✓');loadProjects();});}
+function publish(){var c=collect();if(!c)return;if(!SB)return msg('النشر يحتاج ربط قاعدة البيانات — أرسل لي مفاتيح Supabase لتفعيله.');
+var slug=slugOf(),nm=projName();CUR={slug:slug,name:nm,data:c};
+SB.from('stores').upsert({user_id:USER.id,slug:slug,name:nm,data:c,updated_at:new Date().toISOString()}).then(function(r){if(r.error)return msg(r.message);var link=location.origin+location.pathname.replace('app.html','')+'store.html?id='+slug;$('plink').innerHTML='رابط متجرك: <a href="'+link+'" target="_blank">'+link+'</a>';loadProjects();});}
+function loadProjects(){if(!SB)return;SB.from('stores').select('slug,name,data,updated_at').order('updated_at',{ascending:false}).then(function(r){if(r.error)return;renderList(r.data);});}
+function renderList(L){var el=$('plist');if(!L||!L.length){el.innerHTML='<span style="font-size:.85rem;color:#6b7280">لا مشاريع بعد</span>';return;}
+el.innerHTML=L.map(function(p){return '<div class="proj"><div><div class="nm">'+p.name+'</div><div class="sl">'+p.slug+'</div></div><div><button class="mini" onclick="loadP(\''+p.slug+'\')">تحميل</button> '+(SB?'<button class="mini" onclick="openP(\''+p.slug+'\')">فتح</button> ':'')+'</div></div>';}).join('');window._PL=L;}
+function loadP(slug){var p=(window._PL||[]).find(function(x){return x.slug===slug;});if(!p)return;CUR=p;fill(p);render();}
+function openP(slug){location=location.pathname.replace('app.html','')+'store.html?id='+slug;}
+function fill(p){var c=p.data;$('f_store').value=c.store||'';$('f_color').value=c.color;$('f_name').value=c.name;$('f_price').value=c.price;$('f_old').value=c.old||'';$('f_badge').value=c.badge||'';$('f_imgs').value=(c.imgs||[]).join('\n');$('f_desc').value=c.desc||'';$('f_wa').value=c.wa||'';$('f_hook').value=c.hook||'';$('f_hook2').value=c.hookurl||c.hook||'';$('f_ship').value=c.ship||600;$('f_free').checked=!!c.free;$('p_name').value=p.name;$('p_slug').value=p.slug;}
+function newProj(){['f_store','f_name','f_price','f_old','f_badge','f_imgs','f_desc','f_wa','f_hook','f_hook2','p_name','p_slug'].forEach(function(i){$(i).value='';});$('f_ship').value=600;$('f_free').checked=false;$('f_hook2').value='';CUR=null;$('plink').innerHTML='';render();}
+function download(){var c=collect();if(!c)return;var blob=new Blob([fullStorePage(c)],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='store.html';a.click();}
+function demo(){DEMO=true;$('demoNote').style.display='block';$('panel').style.display='block';$('who').textContent='تجريبي';renderList(JSON.parse(localStorage.getItem('dokkani_projects')||'[]'));render();}
+async function init(){
+ if(location.search.indexOf('demo=1')>-1||!SB){demo();return;}
+ var r=await SB.auth.getSession();var s=r.data&&r.data.session;if(!s){location='index.html';return;}
+ USER=s.user;$('who').textContent=USER.email;
+ var p=await SB.from('profiles').select('*').eq('id',USER.id).single();PROFILE=p.data;
+ if(CFG.adminEmails.indexOf(USER.email)>-1||(PROFILE&&PROFILE.is_admin))$('adm').style.display='inline-block';
+ var until=PROFILE?new Date(PROFILE.subscription_until):null;var active=until&&until>=new Date(new Date().toDateString());
+ if(active){$('gate').style.display='none';$('panel').style.display='block';$('until').textContent=PROFILE.subscription_until;$('st').className='pill';$('st').textContent='ساري';loadProjects();}else{$('gate').style.display='block';$('st').className='pill red';$('st').textContent='غير فعّال';}
+}
+async function redeem(){var c=$('code').value.trim().toUpperCase();if(!c)return;var r=await SB.rpc('redeem_code',{p_code:c});if(r.error){msg(r.message,'gmsg');return;}$('gmsg').style.color='#166534';msg('تم التفعيل حتى '+r.data+' ✓','gmsg');setTimeout(function(){location.reload();},1200);}
+async function logout(){if(SB)await SB.auth.signOut();location='index.html';}
+document.addEventListener('input',function(e){if(['f_store','f_color','f_name','f_price','f_old','f_badge','f_imgs','f_desc','f_ship'].indexOf(e.target.id)>-1||e.target.id==='f_free')render();});
+init();
+</script></body></html>
