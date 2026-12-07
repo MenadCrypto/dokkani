@@ -9,7 +9,7 @@
 <p class="note">الدفع عبر CCP: 0012916526 cle 91 أو بريدي موب: 00799999001291652691 — باسم Menad Larbi. بعد التحويل أرسل الوصل على واتساب <a href="https://wa.me/213673859426" target="_blank" style="color:#4ade80">+213673859426</a> وستُمنحك كلمة تفعيل (كود) تدخلها في حسابك لتفتح مدة اشتراكك.</p></div>
 <div class="card"><h2>🔐 إنشاء حساب جديد</h2><input id="su_email" type="email" placeholder="البريد الإلكتروني"><input id="su_pass" type="password" placeholder="كلمة السر (6 أحرف على الأقل)"><button onclick="signup()">إنشاء الحساب</button><button class="alt" onclick="tog('loginC')">لدي حساب — تسجيل الدخول</button><div id="msg"></div></div>
 <div class="card" id="loginC" style="display:none"><h2>🔓 تسجيل الدخول</h2><input id="li_email" type="email" placeholder="البريد الإلكتروني"><input id="li_pass" type="password" placeholder="كلمة السر"><button onclick="login()">دخول</button></div>
-<button id="demo" onclick="location='app.html?demo=1'">🧪 تجربة بدون حساب (وضع تجريبي محلي)</button>
+
 </div><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 function tog(id){var e=document.getElementById(id);e.style.display=e.style.display==='none'?'block':'none';}
 function msg(t){document.getElementById('msg').textContent=t;}
