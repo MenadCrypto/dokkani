@@ -28,7 +28,7 @@
 <div class="card"><h2>👁️ معاينة حية</h2><iframe id="pv"></iframe></div>
 </div></div>
 <script src="config.js"></script><script src="store_render.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-var CFG=window.DOKKANI,SB=CFG&&CFG.supabaseUrl?supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey):null;
+var CFG=window.DOKKANI,SB=(CFG&&CFG.supabaseUrl&&typeof supabase!=='undefined')?supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey):null;
 var USER=null,PROFILE=null,DEMO=false,CUR=null;
 function $(i){return document.getElementById(i);}
 function msg(t,d){$(d||'msg').textContent=t;}
