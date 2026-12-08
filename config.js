@@ -1,4 +1,5 @@
 window.DOKKANI={
+  aiKey:"",
  supabaseUrl:"https://kwmhrnaihfysjwlwqaxs.supabase.co",
  supabaseKey:"sb_publishable_Kn0MrWTP-8scVTA6E2q5eg_MKp7ylU7",
  adminEmails:["menadlarbi10@gmail.com"],
