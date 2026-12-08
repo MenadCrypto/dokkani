@@ -24,7 +24,7 @@ window.STORE_JS=function(c){
  'function chtT(){var p=document.getElementById("chtp");p.style.display=p.style.display==="flex"?"none":"flex";if(!window._ci){window._ci=1;chtB("مرحباً 👋 أنا مساعدك هنا. اسألني عن السعر، التوصيل، أو كيفية الطلب.");}}' +
  'function chtB(t,cls){var m=document.getElementById("chtm");var d=document.createElement("div");d.className="b "+(cls||"");d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;}' +
  'function chtS(){var i=document.getElementById("chti");var v=i.value.trim();if(!v)return;i.value="";chtB(v,"u");setTimeout(function(){chtB(chtA(v));},350);}' +
- 'function chtA(q){q=q.toLowerCase();var faq=CFG.faq||[];for(var k=0;k<faq.length;k++){var p=String(faq[k]||"").split("|");if(p.length>1&&p[0].trim()&&q.indexOf(p[0].trim().toLowerCase())>-1)return p[1].trim();}' +
+ 'function chtA(q){q=q.toLowerCase();var nz=function(s){return String(s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[؟?!,.؛:()\-]/g," ").replace(/\\s+/g," ").trim();};var qn=nz(q);var faq=CFG.faq||[];for(var k=0;k<faq.length;k++){var p=String(faq[k]||"").split("|");if(p.length<2||!p[0].trim())continue;var a=p.slice(1).join("|").trim();var qf=nz(p[0]);if(!qf)continue;if(qn.indexOf(qf)>-1||qf.indexOf(qn)>-1)return a;var kw=qf.split(" ").filter(function(w){return w.length>2;});if(kw.length){var hit=0;for(var j=0;j<kw.length;j++){if(qn.indexOf(kw[j])>-1)hit++;}if(hit>=Math.max(1,Math.ceil(kw.length*0.6)))return a;}}' +
  'if(q.indexOf("سعر")>-1||q.indexOf("ثمن")>-1||q.indexOf("price")>-1)return "السعر: "+CFG.price+" دج"+(CFG.old?" بدلاً من "+CFG.old+" دج":"")+"."+(CFG.free?" والتوصيل مجاني!":"");' +
  'if(q.indexOf("توصيل")>-1||q.indexOf("شحن")>-1||q.indexOf("livraison")>-1){if(CFG.ptype==="digital")return "هذا منتج رقمي: يصلك فوراً بعد تأكيد الطلب، بدون توصيل.";return "التوصيل إلى 58 ولاية"+(CFG.deliv?" عبر "+CFG.deliv:"")+"، السعر "+(CFG.free?"مجاني":CFG.ship+" دج")+". اختر ولايتك في استمارة الطلب.";}' +
  'if(q.indexOf("طلب")>-1||q.indexOf("كيف")>-1||q.indexOf("command")>-1)return "املأ استمارة الطلب في الأسفل واضغط \\"اطلب الآن\\". سنتصل بك للتأكيد.";'+
@@ -33,7 +33,7 @@ window.STORE_JS=function(c){
  'if(q.indexOf("مرحبا")>-1||q.indexOf("سلام")>-1||q.indexOf("hi")>-1||q.indexOf("hello")>-1)return "أهلاً بك! كيف أساعدك؟";' +
  'if(q.indexOf("شكر")>-1)return "على الرحب والسعة 🌹";' +
  'return "سؤال جيد! للرد الدقيق والدعم المباشر راسلنا على واتساب من زر واتساب في الأعلى.";}' +
- 'document.getElementById("fo").addEventListener("submit",function(e){e.preventDefault();' +
+ 'document.getElementById("chti").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();chtS();}});document.getElementById("fo").addEventListener("submit",function(e){e.preventDefault();' +
  'var q=+document.getElementById("o_qty").textContent;' +
  'var o={name:document.getElementById("o_name").value.trim(),phone:document.getElementById("o_phone").value.trim(),qty:q,price:CFG.price,total:CFG.price*q+(CFG.ptype==="digital"||CFG.free?0:CFG.ship),notes:document.getElementById("o_notes").value.trim(),product:CFG.name,ptype:CFG.ptype||"physical",at:new Date().toLocaleString("ar-DZ")};' +
  'if(!CFG.ptype||CFG.ptype==="physical"){o.wilaya=document.getElementById("o_wil").value;o.city=document.getElementById("o_city").value.trim();o.deliv_type=(document.getElementById("o_del")||{}).value||"";}'+
