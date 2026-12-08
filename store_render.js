@@ -7,7 +7,7 @@ window.storeBodyHTML=function(c){
  const badge=c.badge?'<div class="badge">'+c.badge+'</div>':'';
  const old=c.old?'<span class="old">'+c.old+' دج</span>':'';
  const ship=digital?'<span class="dig">⬇ منتج رقمي — تسليم فوري</span>':(c.free?'<span class="free">توصيل مجاني</span>':'<span class="ship">التوصيل: '+c.ship+' دج</span>')+(c.deliv?' <span class="ship">🚚 عبر '+c.deliv+'</span>':'');
- const imgs=(c.imgs&&c.imgs.length)?c.imgs:['https://via.placeholder.com/400x400?text=%D8%B5%D9%88%D8%B1%D8%A9'];
+ const imgs=(c.imgs&&c.imgs.length)?c.imgs:['data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%23e9edf2%27%2F%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2754%25%27%20font-size%3D%2728%27%20fill%3D%27%2398a5b3%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%3E%D8%B5%D9%88%D8%B1%D8%A9%3C%2Ftext%3E%3C%2Fsvg%3E'];
  const thumbs=imgs.map(function(u,i){return '<img src="'+u+'" data-i="'+i+'" class="'+(i?'':'on')+'" onclick="setI('+i+')">';}).join('');
  const wyl=window.DOK_WYL.map(function(w){return '<option>'+w+'</option>';}).join('');
  const geo=digital?'':'<label>الولاية</label><select id="o_wil" required><option value="">اختر الولاية</option>'+wyl+'</select><label>البلدية</label><input id="o_city" required>'+(c.deliv?'<label>نوع التوصيل</label><select id="o_del"><option>توصيل للمنزل</option><option>توصيل للمكتب (Stop Desk)</option></select>':'');
