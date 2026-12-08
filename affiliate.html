@@ -146,6 +146,6 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 function afShare(){var t=encodeURIComponent('🛒 أنشئ متجرك الإلكتروني في دقائق مع دكاني — الدفع عند الاستلام وتوصيل 58 ولاية:\n'+BASE+'?ref='+(afLoad()||{}).c+'\nواستعمل كود دعوتك عند التسجيل.');window.open('https://wa.me/?text='+t,'_blank');}
 function afReset(){try{localStorage.removeItem('dokkani_aff');}catch(e){}$('dashC').style.display='none';$('regC').style.display='block';$('af_name').value='';$('af_phone').value='';}
 function calc(){var n=Math.max(0,+$('c_n').value||0);$('c_out').textContent=(2500*0.15*n).toLocaleString('ar-DZ')+' دج';}
-$('c_plan').addEventListener('change',calc);$('c_n').addEventListener('input',calc);calc();
+$('c_n').addEventListener('input',calc);calc();
 </script>
 </body></html>
