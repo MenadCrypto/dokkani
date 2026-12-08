@@ -18,4 +18,4 @@ if(!SB){msg('وضع التجربة حالياً: قاعدة البيانات غ�
 if(SB){supabase.auth.getSession().then(function(r){if(r.data.session)location='app.html';});}
 function signup(){if(!SB)return msg('انتظر حتى ربط قاعدة البيانات.');var e=document.getElementById('su_email').value.trim(),p=document.getElementById('su_pass').value;if(!e||p.length<6)return msg('أدخل بريداً صحيحاً وكلمة سر من 6 أحرف.');msg('جارٍ إنشاء الحساب…');SB.auth.signUp({email:e,password:p}).then(function(r){if(r.error)return msg(r.message);msg('تم إنشاء الحساب. إن طلب تأكيد البريد، افتح بريدك ثم سجّل الدخول.');document.getElementById('su_pass').value='';});}
 function login(){if(!SB)return msg('انتظر حتى ربط قاعدة البيانات.');var e=document.getElementById('li_email').value.trim(),p=document.getElementById('li_pass').value;msg('جارٍ الدخول…');SB.auth.signInWithPassword({email:e,password:p}).then(function(r){if(r.error)return msg(r.message);location='app.html';});}
-</script></body></html>
+</script><div style="text-align:center;margin-top:14px"><a href="index.html" style="color:#a78bfa;font-size:.85rem;font-weight:700;text-decoration:none">العودة إلى الصفحة الرئيسية</a></div></body></html>
