@@ -6,6 +6,7 @@
 <select id="m"><option value="3">3 أشهر (عرض البداية)</option><option value="1">شهر واحد</option><option value="6">6 أشهر</option><option value="12">سنة كاملة</option></select>
 <button onclick="gen()">توليد</button><div id="out"></div>
 <h2>🎟️ الأكواد</h2><table id="codes"><thead><tr><th>الكود</th><th>المدة</th><th>الحالة</th></tr></thead><tbody></tbody></table>
+<h2>🤝 إحالات التسويق بالعمولة</h2><table id="refs"><thead><tr><th>الكود</th><th>البريد</th><th>التاريخ</th></tr></thead><tbody></tbody></table>
 <h2>👥 المشتركون</h2><table id="users"><thead><tr><th>البريد</th><th>ساري حتى</th><th>تمديد</th></tr></thead><tbody></tbody></table>
 </div></div>
 <script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
@@ -17,9 +18,10 @@ SB.from('profiles').select('is_admin').eq('id',s.user.id).single().then(function
  if(!ADMIN){document.getElementById('noperm').style.display='block';return;}
  document.getElementById('adm').style.display='block';loadAll();});});
 function esc(v){var d=document.createElement('div');d.textContent=String(v==null?'':v);return d.innerHTML;}
-function loadAll(){loadCodes();loadUsers();}
+function loadAll(){loadCodes();loadUsers();loadRefs();}
 function loadCodes(){SB.rpc('admin_list_codes').then(function(r){if(r.error)return;var t='';r.data.forEach(function(c){t+='<tr><td style="direction:ltr">'+esc(c.code)+'</td><td>'+c.months+' شهر</td><td>'+(c.used_by?'✅ مستعمل':'متاح')+'</td></tr>';});document.querySelector('#codes tbody').innerHTML=t;});}
 function loadUsers(){SB.rpc('admin_list_users').then(function(r){if(r.error)return;var t='';r.data.forEach(function(u){t+='<tr><td>'+esc(u.email)+'</td><td>'+esc(u.subscription_until)+'</td><td><button onclick="ext(\''+u.id+'\')">+3 أشهر</button></td></tr>';});document.querySelector('#users tbody').innerHTML=t;});}
 function gen(){SB.rpc('admin_create_code',{p_months:+document.getElementById('m').value}).then(function(r){document.getElementById('out').textContent=r.error?('خطأ: '+r.message):('الكود: '+r.data);loadCodes();});}
+function loadRefs(){SB.from('referrals').select('*').order('created_at',{ascending:false}).limit(200).then(function(r){if(r.error)return;var t='';(r.data||[]).forEach(function(x){t+='<tr><td style="direction:ltr">'+esc(x.code)+'</td><td>'+esc(x.email||'')+'</td><td>'+esc((x.plan||'')+' — '+new Date(x.created_at).toLocaleString('ar-DZ'))+'</td></tr>';});document.querySelector('#refs tbody').innerHTML=t||'<tr><td colspan="3">لا إحالات بعد.</td></tr>';});}
 function ext(id){SB.rpc('admin_extend',{p_user:id,p_months:3}).then(function(r){if(r.error)alert(r.message);loadUsers();});}
 </script></body></html>

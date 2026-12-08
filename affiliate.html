@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التسويق بالعمولة 25% · دكاني</title>
+<meta name="description" content="برنامج الشركاء في دكاني: اربح 25% عمولة من كل اشتراك تجلبه، برابط إحالة أو كود دعوة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.png?v=1">
+<style>
+*{box-sizing:border-box}body{font-family:Cairo,sans-serif;margin:0;background:linear-gradient(160deg,#0a0e2a 0%,#241347 45%,#0c1f18 100%);background-attachment:fixed;color:#eef3ef}
+a{color:#a78bfa}
+.top{background:rgba(10,14,42,.92);border-bottom:1px solid rgba(139,92,246,.3);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;flex-wrap:wrap;gap:8px}
+.top img{height:40px;vertical-align:middle}
+.top nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;font-weight:700}
+.top nav a{color:#cdd5f5;text-decoration:none}
+.top nav a.on{color:#a78bfa;border-bottom:2px solid #a78bfa}
+.btn{display:inline-block;background:linear-gradient(90deg,#2563eb,#8b5cf6);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-weight:900;font-family:Cairo;font-size:1rem;cursor:pointer;text-decoration:none;min-height:44px;line-height:22px;margin:2px}
+.btn.green{background:linear-gradient(90deg,#2563eb,#8b5cf6,#059669)}
+.btn.small{padding:8px 14px;font-size:.85rem;min-height:36px}
+.btn.ghost{background:rgba(139,92,246,.15);color:#c4b5fd;border:1px solid rgba(139,92,246,.4)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(139,92,246,.25);border-radius:16px;padding:18px;margin-bottom:14px}
+h1{font-size:1.9rem;margin:0 0 8px;color:#fff;line-height:1.4}
+h2{font-size:1.25rem;color:#a78bfa;margin:0 0 10px}
+h3{font-size:1rem;color:#cdd5f5;margin:0 0 6px}
+p{line-height:1.9;margin:0 0 8px}
+.lead{font-size:1.05rem;color:#dfe6f7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.feat .ico{font-size:1.6rem;display:block;margin-bottom:6px}
+.hero{text-align:center;padding:44px 10px 30px}
+.hero .badge{display:inline-block;background:rgba(5,150,105,.15);border:1px solid rgba(5,150,105,.5);color:#6ee7b7;border-radius:20px;padding:5px 14px;font-size:.8rem;font-weight:700;margin-bottom:14px}
+.hero p.lead{max-width:660px;margin:0 auto 20px}
+.steps .st{position:relative;padding:14px 54px 14px 16px;border:1px solid rgba(139,92,246,.25);border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.04)}
+.steps .st b{position:absolute;right:12px;top:14px;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#8b5cf6);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:9px 8px;border-bottom:1px solid rgba(139,92,246,.25);text-align:right}
+th{color:#a78bfa}
+input,select{width:100%;padding:11px;border:1.5px solid rgba(139,92,246,.35);border-radius:12px;background:rgba(0,0,0,.25);color:#fff;font-family:Cairo;font-size:.95rem}
+label{display:block;font-size:.85rem;font-weight:700;margin:8px 0 4px;color:#cdd5f5}
+button{background:linear-gradient(90deg,#2563eb,#8b5cf6);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:900;font-family:Cairo;cursor:pointer;min-height:44px}
+button.mini{background:rgba(139,92,246,.15);color:#c4b5fd;border:0;border-radius:8px;padding:7px 10px;font-weight:700;font-size:.8rem;min-height:34px}
+.note{font-size:.85rem;color:#9aa5c0;line-height:1.8}
+.codeBox{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.3);border:1px dashed #4ade80;border-radius:12px;padding:10px 12px;margin:8px 0}
+.codeBox b{direction:ltr;letter-spacing:1px;color:#4ade80;font-size:1.15rem}
+.linkBox{direction:ltr;text-align:left;background:rgba(0,0,0,.3);border:1px solid rgba(139,92,246,.35);border-radius:12px;padding:10px 12px;font-size:.85rem;word-break:break-all;margin:8px 0}
+.amount{font-size:1.6rem;font-weight:900;color:#6ee7b7}
+footer{border-top:1px solid rgba(139,92,246,.3);background:rgba(10,14,42,.85);margin-top:40px;padding:26px 16px 14px}
+.fgrid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;font-size:.9rem}
+.fgrid h4{color:#a78bfa;margin:0 0 8px;font-size:.95rem}
+.fgrid a{display:block;color:#cdd5f5;text-decoration:none;margin-bottom:6px}
+.copy{max-width:960px;margin:18px auto 0;border-top:1px solid rgba(139,92,246,.2);padding-top:10px;font-size:.8rem;color:#9aa5c0;text-align:center}
+@media(max-width:640px){h1{font-size:1.45rem}.hero{padding:26px 8px 20px}}
+</style></head><body>
+<div class="top"><a href="index.html" style="text-decoration:none"><img src="logo.png?v=1" alt="دكاني"></a><nav><a href="index.html">الرئيسية</a><a class="on" href="affiliate.html">التسويق بالعمولة</a><a href="faq.html">الأسئلة والآراء</a><a href="support.html">الدعم</a></nav><a class="btn small" href="app.html">ابدأ الآن</a></div>
+<div class="wrap">
+<div class="hero"><span class="badge">🤝 برنامج الشركاء · دكاني</span>
+<h1>اربح 25% من كل اشتراك تجلبه</h1>
+<p class="lead">سجّل كمسوّق، خذ كودك ورابطك الخاص، وشاركه مع التجار. كل تاجر يشترك ويدفع عبر إحالتك تربح 25% من أول دفعة — تُحوَّل لك عبر حوالة بريدية CCP.</p>
+<a class="btn green" href="#join">سجّل كمسوّق الآن</a></div>
+
+<section id="formats"><h2>صيغتا التسويق</h2>
+<div class="grid">
+<div class="card feat"><span class="ico">🔗</span><h3>الصيغة 1 — رابط الإحالة الشخصي</h3><p style="font-size:.9rem;color:#dfe6f7">بعد تسجيلك تحصل على رابط خاص بك: <b style="color:#6ee7b7">menadcrypto.github.io/dokkani/?ref=كودك</b>. كل تاجر يفتح رابطك وينشئ حسابه يُسجَّل باسمك آلياً، بدون أي خطوة إضافية منه.</p></div>
+<div class="card feat"><span class="ico">🎟️</span><h3>الصيغة 2 — كود الدعوة</h3><p style="font-size:.9rem;color:#dfe6f7">في الفيديو أو المنشور أو الحصة تحكي كودك فقط. المشترك الجديد يكتبه في خانة <b style="color:#6ee7b7">كود الدعوة</b> عند إنشاء الحساب، وتُحتسب العمولة لك بنفس النسبة.</p></div>
+</div></section>
+
+<section id="rates" style="margin-top:26px"><h2>كم تربح؟ العمولة 25% من أول دفعة</h2>
+<div class="card" style="overflow-x:auto">
+<table><tr><th>الباقة</th><th>سعرها</th><th>عمولتك 25%</th></tr>
+<tr><td>عرض التأسيس (أول شهر)</td><td>600 دج</td><td><b style="color:#6ee7b7">150 دج</b></td></tr>
+<tr><td>باقة شهرية</td><td>2,500 دج</td><td><b style="color:#6ee7b7">625 دج</b></td></tr>
+<tr><td>باقة 6 أشهر</td><td>10,000 دج</td><td><b style="color:#6ee7b7">2,500 دج</b></td></tr>
+<tr><td>باقة سنوية</td><td>16,000 دج</td><td><b style="color:#6ee7b7">4,000 دج</b></td></tr></table>
+<p class="note" style="margin-top:10px">العمولة تُحتسب مرة واحدة على أول دفعة تؤكدها المنصة (اشتراك مدفوع فعلاً)، ولا تشمل التجديدات اللاحقة.</p>
+</div></section>
+
+<section style="margin-top:26px"><h2>كيف يعمل؟</h2>
+<div class="steps">
+<div class="st"><b>1</b><h3>سجّل كمسوّق</h3><p>اسمك ورقم واتساب في الاستمارة أدناه، وتحصل فوراً على كود ورابط.</p></div>
+<div class="st"><b>2</b><h3>شارك</h3><p>انشر رابطك أو كودك على فيسبوك وتيك توك وواتساب، أو تحكيه لكل تاجر تعرفه.</p></div>
+<div class="st"><b>3</b><h3>يتشترك التاجر</h3><p>عندما يدفع ويسجل عبر إحالتك تُسجَّل عمولتك آلياً في لوحة المنصة.</p></div>
+<div class="st"><b>4</b><h3>استلم عمولتك</h3><p>اطلبها على واتساب المنصة وتُحوَّل لك عبر CCP أو بريدي موب.</p></div>
+</div></section>
+
+<section style="margin-top:26px"><h2>حاسبة العمولة</h2>
+<div class="card">
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+<div><label>الباقة</label><select id="c_plan"><option value="600">عرض التأسيس — 600 دج</option><option value="2500">باقة شهرية — 2500 دج</option><option value="10000">6 أشهر — 10,000 دج</option><option value="16000">سنوية — 16,000 دج</option></select></div>
+<div><label>عدد الاشتراكات التي تجلبها شهرياً</label><input id="c_n" type="number" inputmode="numeric" value="5" min="0"></div>
+</div>
+<p style="margin-top:12px">عمولتك المتوقعة شهرياً: <span class="amount" id="c_out">—</span></p>
+</div></section>
+
+<section id="join" style="margin-top:26px"><h2>سجّل كمسوّق</h2>
+<div class="card" id="regC">
+<p style="font-size:.9rem;color:#dfe6f7">سجّل مرة واحدة وستحفظ بياناتك في هذا الجهاز. إن أردت مشاركة بياناتك من جهاز آخر أو تغييرها، تواصل معنا على واتساب المنصة.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+<div><label>الاسم الكامل</label><input id="af_name" placeholder="مثال: يوسف بن علي"></div>
+<div><label>رقم واتساب (بصيغة 213...)</label><input id="af_phone" inputmode="tel" placeholder="213xxxxxxxxx" style="direction:ltr"></div>
+</div>
+<button class="green" onclick="afJoin()" style="margin-top:10px">أنشئ كودي ورابطي 🎯</button>
+<div id="af_msg" class="note" style="min-height:20px;color:#f87171"></div>
+</div>
+<div class="card" id="dashC" style="display:none;border-color:#4ade80">
+<h2>✅ أنت مسوّق في دكاني</h2>
+<div class="codeBox"><span>كود دعوتك:</span><b id="af_code">—</b><button class="mini" onclick="afCopy('code')">نسخ</button></div>
+<div class="linkBox"><span id="af_link">—</span></div>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">
+<button class="mini" onclick="afCopy('link')">📋 نسخ الرابط</button>
+<button class="mini" onclick="afShare()">📤 شارك على واتساب</button>
+</div>
+<p class="note" style="margin-top:10px">كل اشتراك مدفوع عبر كودك أو رابطك يُسجَّل في لوحة المنصة باسمك. اطلب دفع عمولتك على <a href="https://wa.me/213673859426">واتساب المنصة</a> متى أردت، وستُحوَّل عبر حوالة بريدية.</p>
+<button class="mini" onclick="afReset()" style="margin-top:6px">تسجيل مسوّق آخر من هذا الجهاز</button>
+</div>
+</section>
+
+<div class="card"><p class="note">القواعد باختصار: العمولة 25% على أول دفعة فقط، لا تحتسب عند الإلغاء أو الحسابات الوهمية أو تسجيل نفسك. التفاصيل الكاملة في <a href="terms.html">الشروط والأحكام</a>.</p></div>
+</div>
+<footer><div class="fgrid">
+<div><h4>دكاني</h4><p style="font-size:.85rem;color:#9aa5c0">منصة جزائرية لإنشاء متاجر الدفع عند الاستلام وصفحات البيع بدون برمجة.</p></div>
+<div><h4>المنصة</h4><a href="index.html#features">المزايا</a><a href="index.html#pricing">الأسعار</a><a href="app.html">لوحة التحكم</a><a href="demo.html">نموذج متجر</a></div>
+<div><h4>روابط</h4><a href="about.html">من نحن</a><a href="works.html">من أعمالنا</a><a href="faq.html">الأسئلة والآراء</a><a href="support.html">الدعم</a><a href="terms.html">الشروط والأحكام</a><a href="privacy.html">سياسة الخصوصية</a></div>
+<div><h4>تواصل معنا</h4><a href="https://wa.me/213673859426">واتساب: 0673 85 94 26</a></div>
+</div><div class="copy">© 2026 دكاني · <span dir="ltr">By menad Larbi</span></div></footer>
+<script>
+(function(){var m=location.search.match(/[?&]ref=([A-Za-z0-9_-]{3,24})/);if(m){try{localStorage.setItem('dokkani_ref',m[1]);}catch(e){}}})();
+var BASE='https://menadcrypto.github.io/dokkani/';
+function $(i){return document.getElementById(i);}
+function afLoad(){try{return JSON.parse(localStorage.getItem('dokkani_aff')||'null');}catch(e){return null;}}
+function afShow(d){$('af_code').textContent=d.c;$('af_link').textContent=BASE+'?ref='+d.c;$('regC').style.display='none';$('dashC').style.display='block';}
+var saved=afLoad();if(saved&&saved.c)afShow(saved);
+function afJoin(){var n=$('af_name').value.trim(),p=$('af_phone').value.replace(/\D/g,'');if(n.length<2)return $('af_msg').textContent='أدخل اسمك الكامل.';if(p.length<10||!p.startsWith('213'))return $('af_msg').textContent='أدخل رقم واتساب جزائري بصيغة 213xxxxxxxxx.';
+var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c='AF-';for(var i=0;i<5;i++)c+=chars[Math.floor(Math.random()*chars.length)];
+var d={n:n,p:p,c:c};try{localStorage.setItem('dokkani_aff',JSON.stringify(d));}catch(e){}
+$('af_msg').textContent='';afShow(d);$('af_msg').style.color='#6ee7b7';$('af_msg').textContent='تم إنشاء كودك ✓ احفظ هذه الصفحة في المفضلة للعودة إليها.';}
+function afCopy(w){var t=w==='code'?$('af_code').textContent:$('af_link').textContent;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);}else{var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();}$('af_msg').textContent='';}
+function afShare(){var t=encodeURIComponent('🛒 أنشئ متجرك الإلكتروني في دقائق مع دكاني — الدفع عند الاستلام وتوصيل 58 ولاية:\n'+BASE+'?ref='+(afLoad()||{}).c+'\nواستعمل كود دعوتك عند التسجيل.');window.open('https://wa.me/?text='+t,'_blank');}
+function afReset(){try{localStorage.removeItem('dokkani_aff');}catch(e){}$('dashC').style.display='none';$('regC').style.display='block';$('af_name').value='';$('af_phone').value='';}
+function calc(){var pr=+$('c_plan').value,n=Math.max(0,+$('c_n').value||0);$('c_out').textContent=(pr*0.25*n).toLocaleString('ar-DZ')+' دج';}
+$('c_plan').addEventListener('change',calc);$('c_n').addEventListener('input',calc);calc();
+</script>
+</body></html>
