@@ -11,7 +11,7 @@
 <button onclick="signup()">إنشاء الحساب</button><button class="alt" onclick="tog('loginC')">لدي حساب — تسجيل الدخول</button><div id="msg"></div></div>
 <div class="card" id="loginC" style="display:none"><h2>🔓 تسجيل الدخول</h2><input id="li_email" type="email" placeholder="البريد الإلكتروني"><input id="li_pass" type="password" placeholder="كلمة السر"><button onclick="login()">دخول</button></div>
 
-</div><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+</div><script src="config.js?v=14"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 function tog(id){var e=document.getElementById(id);e.style.display=e.style.display==='none'?'block':'none';}
 function msg(t){document.getElementById('msg').textContent=t;}
 var SB=(window.DOKKANI&&window.DOKKANI.supabaseUrl&&typeof supabase!=='undefined')?supabase.createClient(window.DOKKANI.supabaseUrl,window.DOKKANI.supabaseKey):null;
