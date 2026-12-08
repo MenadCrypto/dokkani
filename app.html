@@ -55,7 +55,7 @@ function download(){var c=collect();if(!c)return;var blob=new Blob([fullStorePag
 function demo(){DEMO=true;$('demoNote').style.display='block';$('panel').style.display='block';$('who').textContent='تجريبي';renderList(JSON.parse(localStorage.getItem('dokkani_projects')||'[]'));render();}
 async function init(){
  if(location.search.indexOf('demo=1')>-1||!SB){demo();return;}
- var r=await SB.auth.getSession();var s=r.data&&r.data.session;if(!s){location='index.html';return;}
+ var r=await SB.auth.getSession();var s=r.data&&r.data.session;if(!s){location='login.html';return;}
  USER=s.user;$('who').textContent=USER.email;
  var p=await SB.from('profiles').select('*').eq('id',USER.id).single();PROFILE=p.data;
  if(CFG.adminEmails.indexOf(USER.email)>-1||(PROFILE&&PROFILE.is_admin))$('adm').style.display='inline-block';

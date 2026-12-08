@@ -11,7 +11,7 @@
 <script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 var CFG=window.DOKKANI,SB=(typeof supabase!=='undefined')?supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey):null;
 var ADMIN=false;
-SB.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(!s){location='index.html';return;}
+SB.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(!s){location='login.html';return;}
 SB.from('profiles').select('is_admin').eq('id',s.user.id).single().then(function(p){
  ADMIN=(p.data&&p.data.is_admin)||CFG.adminEmails.indexOf(s.user.email)>-1;
  if(!ADMIN){document.getElementById('noperm').style.display='block';return;}
